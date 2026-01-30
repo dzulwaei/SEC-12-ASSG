@@ -10,15 +10,16 @@ function normalizePriority(priority) {
 	return p;
 }
 
-function getNextId(tasks) {
-	// TODO: return next id number (1,2,3...) based on existing tasks
+// TODO: return next id number (1,2,3...) based on existing tasks
 	// Hint: find max id then +1
+
+function getNextId(tasks) {
+	
 	if (tasks.length === 0) return 1;
 	return Math.max(...tasks.map(t => t.id)) + 1;
 }
 
-async function addTask(title, priority) {
-	// TODO:
+// TODO:
 	// 1) load tasks
 	// 2) create new task object
 	// 3) save updated tasks
@@ -26,6 +27,9 @@ async function addTask(title, priority) {
 
 	// Task shape:
 	// { id, title, completed, priority, createdAt }
+
+async function addTask(title, priority) {
+	
 	const tasks = await loadTasks();
 	const newTask = {
 		id: getNextId(tasks),
@@ -42,11 +46,14 @@ async function addTask(title, priority) {
 /**
  * filter = { status: "all"|"completed"|"pending", priority: "low"|"medium"|"high"|null }
  */
-async function listTasks(filter) {
-	// TODO:
+
+// TODO:
 	// 1) load tasks
 	// 2) apply filtering if needed
 	// 3) return filtered list sorted by id
+
+async function listTasks(filter) {
+	
 	let tasks = await loadTasks();
 	
 	if (filter) {
@@ -64,13 +71,15 @@ async function listTasks(filter) {
 	return tasks.sort((a, b) => a.id - b.id);
 }
 
-async function markDone(id) {
-	// TODO:
+// TODO:
 	// 1) load tasks
 	// 2) find task by id
 	// 3) update completed=true (use map, do not mutate original object)
 	// 4) save
 	// 5) return updated task
+
+async function markDone(id) {
+	
 	const tasks = await loadTasks();
 	let updatedTask = null;
 	
@@ -89,13 +98,15 @@ async function markDone(id) {
 	return updatedTask;
 }
 
-async function deleteTask(id) {
-	// TODO:
+// TODO:
 	// 1) load tasks
 	// 2) find task by id (so you can return it)
 	// 3) filter it out
 	// 4) save
 	// 5) return removed task
+	
+async function deleteTask(id) {
+	
 	const tasks = await loadTasks();
 	const removedTask = tasks.find(t => t.id === id);
 	
